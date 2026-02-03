@@ -1,0 +1,39 @@
+﻿@model Resume
+@{
+    List<string> funciones = ViewData["Funciones"] as List<string>;
+}
+
+<h1>Resume</h1>
+<form method="post">
+    <label>Funcion</label>
+    <select name="funcion">
+        <option>-- Elige una funcion --</option>
+        @foreach (string fun in funciones)
+        {
+            <option>@fun</option>
+        }
+    </select>
+    <button>Buscar</button>
+</form>
+
+@if(Model != null)
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Max</th>
+                <th>Suma</th>
+                <th>Media</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>@Model.Max</td>
+                <td>@Model.Sum</td>
+                <td>@Model.Media</td>
+                <td>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+}

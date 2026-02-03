@@ -1,0 +1,31 @@
+﻿@model List<Plantilla>
+
+<h1>Plantillas</h1>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Hospital Cod</th>
+            <th>Sala Cod</th>
+            <th>Empleado</th>
+            <th>Apellido</th>
+            <th>Funcion</th>
+            <th>Turno</th>
+            <th>Salario</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Plantilla p in Model)
+        {
+            <tr>
+                <td>@p.HospitalCod</td>
+                <td>@p.SalaCod</td>
+                <td>@p.EmpleadoNo</td>
+                <td>@p.Apellido</td>
+                <td>@p.Funcion</td>
+                <td>@p.Turno</td>
+                <td>@p.Salario</td>
+            </tr>
+        }
+    </tbody>
+</table>

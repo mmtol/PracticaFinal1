@@ -1,0 +1,41 @@
+﻿@model List<Datos>
+@{
+    Alumno alumno = (Alumno)ViewData["Alumno"];
+}
+
+<h1>Detalles del Usuario</h1>
+
+<h2>Nombre Completo: @alumno.Nombre @alumno.Apellidos</h2>
+<h2>Email: @alumno.Email</h2>
+<h2>Imagen:</h2>
+<img src="@alumno.Imagen" style="width:50px" />
+<h2>Id Curso: @alumno.IdCurso</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Nombre Actividad</th>
+            <th>Fecha Inscripcion</th>
+            <th>Capitan</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Datos dato in Model)
+        {
+            <tr>
+                <td>@dato.NombreActividad</td>
+                <td>@dato.FechaActividad</td>
+                <td>
+                    @if (@dato.QuiereSerCapitan)
+                    {
+                        <span>Sí</span>
+                    }
+                    else
+                    {
+                        <span>No</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

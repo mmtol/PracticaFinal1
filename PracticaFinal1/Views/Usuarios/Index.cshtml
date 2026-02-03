@@ -1,0 +1,31 @@
+﻿@model List<Alumno>
+
+<h1>Usuarios Tajamar</h1>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Id Usuario</th>
+            <th>Nombre</th>
+            <th>Apellidos</th>
+            <th>Email</th>
+            <th>Imagen</th>
+            <th>Id Curso</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Alumno alumno in Model)
+        {
+            <tr>
+                <td>@alumno.IdUsuario</td>
+                <td>@alumno.Nombre</td>
+                <td>@alumno.Apellidos</td>
+                <td>@alumno.Email</td>
+                <td><img src="@alumno.Imagen" style="width:50px"/></td>
+                <td>@alumno.IdCurso</td>
+                <td><a asp-controller="Usuarios" asp-action="Details" asp-route-idusuario="@alumno.IdUsuario">Details</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
